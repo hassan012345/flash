@@ -3,7 +3,6 @@ import express from 'express';
 import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
-import mongoose from 'mongoose';
 import { redis, redisSub } from './src/lib/redis';
 
 import { FlashSaleController } from './src/controllers/FlashSaleController';
@@ -37,7 +36,7 @@ async function startServer() {
   }
 
   // Listen for expirations to return stock to pool
-  redisSub.on('message', async (channel, message) => {
+  redisSub.on('message', async (message) => {
     if (message.startsWith('reservation:')) {
       const parts = message.split(':');
       const productId = parts[1];
@@ -47,11 +46,6 @@ async function startServer() {
         console.log(`♻️ Auto-returned ${quantity} units for product ${productId} due to reservation timeout.`);
       }
     }
-  });
-
-  // Health check
-  app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', redis: redis.status, mongo: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected' });
   });
 
  app.use('/api/products', productRoutes);

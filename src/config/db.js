@@ -2,7 +2,7 @@
 import  { MongoClient, ServerApiVersion } from 'mongodb'
 const uri = process.env.MONGODB_URI
 console.log(uri)
-const client = new MongoClient('mongodb://test:test123<db_password>@cluster0.fjqqpue.mongodb.net/?appName=Cluster0', {
+const client = new MongoClient('mongodb://test:test123@ac-dn3cuff-shard-00-00.fjqqpue.mongodb.net:27017,ac-dn3cuff-shard-00-01.fjqqpue.mongodb.net:27017,ac-dn3cuff-shard-00-02.fjqqpue.mongodb.net:27017/?ssl=true&replicaSet=atlas-4m8bm6-shard-0&authSource=admin&appName=Cluster0', {
   serverApi: {
     version: ServerApiVersion.v1,
     strict: true,

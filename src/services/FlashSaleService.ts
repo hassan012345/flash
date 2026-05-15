@@ -1,7 +1,3 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
 
 import { Product } from '../models/Product';
 import { Order } from '../models/Order';
@@ -84,6 +80,6 @@ export class FlashSaleService {
 
   static async listProducts() {
     const products = await Product.find();
-    return Promise.all(products.map(p => this.getStatus(p._id.toString())));
+    return products
   }
 }
