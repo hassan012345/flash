@@ -1,0 +1,8 @@
+{
+  "name": "FlashSale Pro",
+  "description": "High-concurrency flash sale API with Redis-backed temporary reservations and atomic stock management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
